@@ -1,0 +1,105 @@
+{
+  "created_at_utc": "2026-11-30T05:47:03.077041+00:00",
+  "source": {
+    "dataset": "JacobLinCool/VoiceBank-DEMAND-16k",
+    "split": "test",
+    "local_parquet": "data\\test\\test-00000-of-00001.parquet",
+    "parquet_sha256": "08b43dbea4a15a5f3067233f5cb2de3e5c9a600a3ae5b969661740778f642c87",
+    "row_index_zero_based": 3,
+    "utterance_id": "p232_005",
+    "original_sample_rate_hz": 16000,
+    "original_frames": 99946,
+    "original_duration_seconds": 6.246625,
+    "selection": "Lowest input SI-SDR among the 17 held-out test utterances lasting 5 to 10 seconds: 1.856 dB at the original 16 kHz, compared with 6.732 dB for the first example. Selection used only the original noisy and clean references, without either model output.",
+    "original_noisy_sha256": "c2f5fb3221ba4f33d18b920b18245af3d127a56bdd521a07fb66319738ee52ac",
+    "original_clean_sha256": "e6371468f8dfc48ea6d8ce8f948d35f6c540d7e2693cd8cac1f305bd87d54efa"
+  },
+  "preprocessing": {
+    "resampling": "torchaudio.functional.resample, 16000 Hz to 8000 Hz",
+    "segment": "Entire utterance, no crop, padding, looping or concatenation",
+    "model_input": "Identical resampled noisy waveform for both models",
+    "clean_reference_use": "Evaluation and scalar playback gain only; never model input",
+    "playback_level": "Reference speech-component RMS matched to -23 dBFS, then common peak protection",
+    "common_peak_protection_gain": 1.0,
+    "postprocessing": "Constant gain and PCM16 encoding only"
+  },
+  "classical": {
+    "checkpoint": "train\\fine_tuned_nn_early_stopping.pth",
+    "checkpoint_sha256": "737c9f0bae07ba1139529d707c95cbecb0aa2a5350cd78cd0d11fe4b4c6051a9",
+    "strict_state_dict_load": true,
+    "output_source_index_zero_based": 1,
+    "training_epochs": 10,
+    "best_train_loss": -17.29687456305036,
+    "inference_seconds_cpu": 2.6607774999865796,
+    "full_utterance_si_sdr_db": 17.381377017801853
+  },
+  "hybrid": {
+    "checkpoint": "train\\fine_tuned_semi_qnn_early_stopping.pth",
+    "checkpoint_sha256": "68e1b6e50f8cb5dbf9684c250f04585b20dd82d24e6a9bc4198c3f96d1a28963",
+    "strict_state_dict_load": true,
+    "output_source_index_zero_based": 1,
+    "training_epochs": 10,
+    "best_train_loss": -17.28389435196846,
+    "inference_seconds_cpu": 1.104712100001052,
+    "full_utterance_si_sdr_db": 17.382457237622138,
+    "qubits": 4,
+    "circuit_layers": 6
+  },
+  "mapping": {
+    "A": "Classical Conv-TasNet",
+    "B": "Hybrid Quantum Conv-TasNet"
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+    "torch": "2.12.1+cpu",
+    "torchaudio": "2.11.0+cpu",
+    "pennylane": "0.45.0",
+    "device": "cpu",
+    "torch_threads": 4
+  },
+  "outputs": [
+    {
+      "file": "01_noisy.wav",
+      "sha256": "d80bdd3433d62601b5000ba00d741f4d5ff655680e598be654087ccf6a5ccf92",
+      "sample_rate_hz": 8000,
+      "frames": 49973,
+      "duration_seconds": 6.246625,
+      "channels": 1,
+      "encoding": "PCM signed 16-bit WAV",
+      "constant_gain": 0.8836383018193913,
+      "peak_dbfs": -5.419497805414126,
+      "rms_dbfs": -20.788316560646575,
+      "si_sdr_db_after_export": 1.7779556197541015,
+      "clipped_samples": 0
+    },
+    {
+      "file": "02_version_A.wav",
+      "sha256": "69a1111d91ef355455473c80bf129f55177dc83eeec80aba11f855b59156fe80",
+      "sample_rate_hz": 8000,
+      "frames": 49973,
+      "duration_seconds": 6.246625,
+      "channels": 1,
+      "encoding": "PCM signed 16-bit WAV",
+      "constant_gain": 1.290038483862527e-05,
+      "peak_dbfs": -7.3480568272076505,
+      "rms_dbfs": -22.92134846643055,
+      "si_sdr_db_after_export": 17.381366659629975,
+      "clipped_samples": 0
+    },
+    {
+      "file": "03_version_B.wav",
+      "sha256": "c75eac356edc1d6c965ebc1f502c2aa26a1aafa81d5be0a44ee601fe2099471e",
+      "sample_rate_hz": 8000,
+      "frames": 49973,
+      "duration_seconds": 6.246625,
+      "channels": 1,
+      "encoding": "PCM signed 16-bit WAV",
+      "constant_gain": 9.432772082099674e-06,
+      "peak_dbfs": -7.307384974524491,
+      "rms_dbfs": -22.921367796638208,
+      "si_sdr_db_after_export": 17.382525426379168,
+      "clipped_samples": 0
+    }
+  ],
+  "interpretation": "These scores describe this complete utterance only. They are not the 824-item test-set means, which used 2-second segments. The checkpoint has 4 qubits and 6 circuit layers; the slides' six-qubit wording differs."
+}
